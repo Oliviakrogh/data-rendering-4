@@ -4,7 +4,7 @@ const movies = [
     {
         id : 1,
         title : "Inception",
-        genre : "science-fiction",
+        genre : "Science-fiction",
         year : 2010,
         duration : 2.28,
         img : "img/inception.webp",
@@ -13,7 +13,7 @@ const movies = [
     {
         id : 2,
         title : "The Dark Knight",
-        genre : "action",
+        genre : "Action",
         year : 2008,
         duration : 2.32,
         img : "img/the-dark-knight.webp",
@@ -22,7 +22,7 @@ const movies = [
     {
         id : 3,
         title : "Forrest Gump",
-        genre : "drama",
+        genre : "Drama",
         year : 1994,
         duration : 2.22,
         img : "img/forrest-gump.webp",
@@ -32,7 +32,7 @@ const movies = [
     {
         id : 4,
         title : "Superbad",
-        genre : "comedy",
+        genre : "Comedy",
         year : 2007,
         duration : 2.16,
         img : "img/superbad.webp",
@@ -43,7 +43,7 @@ const movies = [
     {
         id : 5,
         title : "It",
-        genre : "horror",
+        genre : "Horror",
         year : 2017,
         duration : 2.15,
         img : "img/it.webp",
@@ -53,7 +53,7 @@ const movies = [
     {
   id: 6,
   title: "The Hangover",
-  genre: "comedy",
+  genre: "Comedy",
   year: 2009,
   duration: 1.4,
   img: "img/the-hangover.webp",
@@ -62,7 +62,7 @@ const movies = [
 {
   id: 7,
   title: "The Conjuring",
-  genre: "horror",
+  genre: "Horror",
   year: 2013,
   duration: 1.52,
   img: "img/the-conjuring.webp",
@@ -71,7 +71,7 @@ const movies = [
 {
   id: 8,
   title: "Interstellar",
-  genre: "science-fiction",
+  genre: "Science-fiction",
   year: 2014,
   duration: 2.55,
   img: "img/interstellar.jpg",
@@ -80,7 +80,7 @@ const movies = [
 {
   id: 9,
   title: "The Matrix",
-  genre: "science-fiction",
+  genre: "Science-fiction",
   year: 1999,
   duration: 3.02,
   img: "img/the-matrix.webp",
@@ -89,7 +89,7 @@ const movies = [
 {
   id: 10,
   title: "Pulp Fiction",
-  genre: "drama",
+  genre: "Drama",
   year: 1994,
   duration: 1.39,
   img: "img/pulp-fiction.webp",
@@ -100,14 +100,39 @@ const movies = [
 
 const moviesContainer = document.querySelector("#movies-container");
 
-function filtermovies(){
-    const selectedValue = selectedCategory.value;
-    const searchTerm = searchInput.value.toLowerCase().trim();
+const selectedCategory = document.querySelector("#category-select");
+const searchInput = document.querySelector("#gsearch");
+const form = document.querySelector("form");
 
-    let filteredMovies = movies;
+function filterMovies(){
+        const selectedValue = selectedCategory.value;
+        const searchTerm = searchInput.value.toLowerCase().trim();
 
-    
+        let filteredMovies = movies;
+
+        if (selectedValue != "Alle") {
+            filteredMovies = filteredMovies.filter((item)=>{
+                return item.genre === selectedValue;
+            });
+
+        }
+
+        if (searchTerm !="") {
+            filteredMovies = filteredMovies.filter((item)=>{
+                return item.title.toLowerCase().includes(searchTerm);
+        });
+    }
+    displayMovies(filteredMovies);
 }
+
+selectedCategory.addEventListener("change", filterMovies);
+
+searchInput.addEventListener("input", filterMovies);
+
+form.addEventListener("submit", (event)=>{
+    event.preventDefault();
+    filterMovies();
+})
 
 function displayMovies(movielist) {
 moviesContainer.innerHTML += "";
@@ -122,7 +147,7 @@ const html = movielist.map((item) => {
     </ul>
     <figure>
         <a href="${item.url}" target="_blank" rel="noopener noreferrer">
-            <img src="${item.img}" alt="${item.titl}">
+            <img src="${item.img}" alt="${item.title}">
         </a>
         <figcaption>Læs mere på IMDB</figcaption>
     </figure>

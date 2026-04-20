@@ -38,3 +38,14 @@ article {
     border: 1px solid #ccc;
     border-radius: 0.5rem;
 }
+
+form {
+    background-color: pink;
+    border-radius: 60px;
+    border: 2px solid rgb(190, 127, 137);
+    padding: 20px;
+    width: auto;
+    
+}
+
+
