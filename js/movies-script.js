@@ -102,7 +102,11 @@ const moviesContainer = document.querySelector("#movies-container");
 
 function filtermovies(){
     const selectedValue = selectedCategory.value;
+    const searchTerm = searchInput.value.toLowerCase().trim();
 
+    let filteredMovies = movies;
+
+    
 }
 
 function displayMovies(movielist) {
