@@ -100,6 +100,11 @@ const movies = [
 
 const moviesContainer = document.querySelector("#movies-container");
 
+function filtermovies(){
+    const selectedValue = selectedCategory.value;
+
+}
+
 function displayMovies(movielist) {
 moviesContainer.innerHTML += "";
 const html = movielist.map((item) => {
